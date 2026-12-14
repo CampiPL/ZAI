@@ -4,12 +4,17 @@ Terminy według materiałów: E1 7.11.2026, E2 21.11.2026, oba do 23:59. Na dzie
 
 ## Dane do uzupełnienia po wdrożeniu
 
-- [ ] Publiczny adres aplikacji: …
-- [ ] Adres API (ta sama domena; endpointy `/api`): …
-- [ ] Repozytorium dostępne prowadzącemu: …
-- [ ] Działające konto testowe, hasło i status CI: …
+- [x] Publiczny adres aplikacji: https://splot-zai.onrender.com
+- [x] Adres bazowy API: https://splot-zai.onrender.com; endpointy mają prefiks `/api`.
+- [x] Repozytorium dostępne prowadzącemu: https://github.com/CampiPL/ZAI
+- [x] Działające konto testowe: `admin`; hasło z `ADMIN_PASSWORD` w lokalnym `.env`, sprawdzone testami E1 13.12.2026. Hasła nie umieszczamy w publicznej dokumentacji.
+- [x] E1 na publicznym adresie: 23/23 testy, orientacyjnie 10/10 pkt; 3 serie po 72 pomiary z generatora.
+- [ ] Formularz E1 wysłany w Leia — brak potwierdzenia.
+- [ ] Zielony status CI — ostatni sprawdzony run był zablokowany przez rozliczenia konta GitHub.
 - [ ] Wynik E2 z `--lighthouse` na publicznej domenie: …
-- [ ] Ewentualny czas wybudzenia hostingu: …
+- [x] Czas wybudzenia hostingu: Render Free usypia usługę po 15 minutach bez ruchu; pierwsze wejście może potrwać około minuty.
+
+Do formularza E1 podaj adres bazowy API, login i hasło tego konta oraz link do repozytorium. Nagranie, lista kontrolna i końcowe ZIP/PDF dotyczą E2.
 
 Wdrożenie i konto muszą pozostać dostępne do wystawienia oceny. Lokalne wyniki testów nie zastępują oceny publicznego adresu.
 

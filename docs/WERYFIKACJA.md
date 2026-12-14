@@ -1,4 +1,18 @@
-# Wyniki lokalnej weryfikacji — 8.11.2026
+# Wyniki weryfikacji
+
+## Publiczne wdrożenie E1 — 13.12.2026
+
+- Adres bazowy aplikacji i API: https://splot-zai.onrender.com (endpointy `/api`).
+- Wdrożony commit: `c91880c43318f459b954e1c517797eedfdba39f8`; Render + Neon PostgreSQL.
+- Strona główna i `/api/health`: HTTP 200.
+- Generator `scripts/seed.py` przesłał przez publiczne API 216 pomiarów: Szklarnia, Ogród zimowy i Taras, po 72; zero odrzuceń.
+- `uv run --locked python scripts/contract.py --stage E1 --app https://splot-zai.onrender.com`: **23/23**, orientacyjnie **10/10 pkt**; kod wyjścia 0. Użyto konta `admin` i hasła z lokalnej konfiguracji.
+- Raport: `artifacts/testy-E1-render.txt`; log generatora: `artifacts/seed-render.log` (lokalne, poza Git).
+- E2/Lighthouse na publicznym adresie oraz zgłoszenie Leia pozostają niepotwierdzone.
+
+Pierwsze wdrożenie zbudowało obraz poprawnie, ale start został przerwany przez dosłowne cudzysłowy w `DATABASE_URL` w Render. Poprawienie wartości w panelu rozwiązało błąd. Lokalnie przygotowano dodatkową normalizację adresu i bezpieczny błąd konfiguracji: 33/33 testy backendu oraz poprawny start kontenera z cytowanym adresem PostgreSQL. Ta dodatkowa poprawka nie jest częścią wdrożonego commita.
+
+## Archiwum: lokalna weryfikacja — 8.11.2026
 
 Wyniki dotyczą lokalnej implementacji, nie oceny prowadzącego ani gotowego publicznego wdrożenia.
 

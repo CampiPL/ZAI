@@ -4,7 +4,7 @@ Projekt ZAI 26Z: FastAPI + React SPA + SQLite/PostgreSQL. Czytelnik ogląda wykr
 
 Zaimplementowano F1–F13, wspólny kontrakt REST, trwałą bazę z migracją, generator, wydruk, responsywny widok, testy i dodatkowe odświeżanie przez SSE. Przykładowe dane: Szklarnia, Ogród zimowy i Taras, po 72 pomiary temperatury. Dane tworzy generator przez API.
 
-**Stan oddania:** implementacja i lokalna weryfikacja są gotowe. Repozytorium jest opublikowane pod adresem https://github.com/CampiPL/ZAI (branch `main`). Publiczne wdrożenie, nagranie na publicznym adresie i wysłanie formularza Leia wymagają jeszcze skonfigurowania hostingu oraz uzupełnienia danych. Lokalny ZIP/PDF nie jest zgłoszeniem. E1 miał termin 7.11.2026; zgodnie ze specyfikacją można dołączyć go do E2 (21.11.2026) za maksymalnie 5 pkt.
+**Stan E1 — 13.12.2026:** aplikacja działa publicznie pod https://splot-zai.onrender.com, z PostgreSQL w Neon. Generator wprowadził 3 serie po 72 pomiary przez publiczne API; testy E1 na tym adresie zaliczyły 23/23 przypadki (orientacyjnie 10/10 pkt). Repozytorium: https://github.com/CampiPL/ZAI (branch `main`). Pozostaje wysłanie formularza E1 w Leia; samo wdrożenie nie jest zgłoszeniem. Publiczne testy E2, nagranie i końcowe materiały oddania są jeszcze do wykonania. Wyniki i dane zgłoszeniowe bez hasła: [WERYFIKACJA](docs/WERYFIKACJA.md), [ODDANIE](docs/ODDANIE.md).
 
 ## Docker i hosting — zacznij tutaj
 
