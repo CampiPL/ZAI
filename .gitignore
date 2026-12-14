@@ -14,3 +14,5 @@ artifacts/
 *.egg-info/
 dist/
 .DS_Store
+.neon
+node_modules/
