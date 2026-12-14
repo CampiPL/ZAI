@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
-from .db import HASHER, changed, connect, initialize
+from .db import HASHER, changed, connect, initialize, normalize_database_url
 from .models import Login, MeasurementInput, PasswordChange, SensorInput, SeriesInput, now_iso, timestamp
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,7 +119,12 @@ def accept_json(header):
 
 
 def create_app(database_path=None, initial_username=None, initial_password=None):
-    dbpath = str(database_path or os.getenv("DATABASE_URL") or os.getenv("DATABASE_PATH", ROOT / "data/splot.sqlite3"))
+    if database_path is not None:
+        dbpath = str(database_path)
+    elif os.getenv("DATABASE_URL", "").strip():
+        dbpath = normalize_database_url(os.environ["DATABASE_URL"])
+    else:
+        dbpath = str(os.getenv("DATABASE_PATH", ROOT / "data/splot.sqlite3"))
     username = initial_username if initial_username is not None else os.getenv("ADMIN_USERNAME", "admin")
     password = initial_password if initial_password is not None else os.getenv("ADMIN_PASSWORD", "")
     ttl = int(os.getenv("SESSION_TTL_SECONDS", "3600"))

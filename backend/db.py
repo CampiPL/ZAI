@@ -15,6 +15,18 @@ def is_postgres(path):
     return str(path).startswith(("postgresql://", "postgres://"))
 
 
+def normalize_database_url(value):
+    """Handle quotes copied from .env without treating credentials as a file path."""
+    value = value.strip()
+    if len(value) >= 2 and value[0] in ("'", '"') and value[-1] == value[0]:
+        value = value[1:-1].strip()
+    if not is_postgres(value):
+        # Never include the supplied value: startup errors appear in hosting logs.
+        raise ValueError("DATABASE_URL musi zaczynać się od postgresql:// lub postgres://. "
+                         "W panelu hostingu wpisz sam adres, bez DATABASE_URL=.")
+    return value
+
+
 class PostgresConnection:
     """Translate only our internal SQL placeholders, never interpolate values."""
     def __init__(self, connection):

@@ -18,6 +18,28 @@ from backend.db import connect
 PASSWORD = "Testing-secret-2026"
 
 
+@pytest.mark.parametrize("wrapper", ["{}", '"{}"', "'{}'", '  "{}"\n'])
+def test_database_url_copied_from_env_selects_postgres(monkeypatch, wrapper):
+    url = "postgresql://test:dummy-password@localhost/splot?sslmode=require"
+    monkeypatch.setenv("DATABASE_URL", wrapper.format(url))
+    monkeypatch.setenv("DATABASE_PATH", "should-not-be-used.sqlite3")
+    assert create_app().state.database_path == url
+
+
+@pytest.mark.parametrize("value", [
+    '"postgresql://test:dummy-password@localhost/splot',
+    "DATABASE_URL=postgresql://test:dummy-password@localhost/splot",
+    "postgresql:/test:dummy-password@localhost/splot",
+])
+def test_invalid_database_url_fails_without_exposing_credentials(monkeypatch, value):
+    monkeypatch.setenv("DATABASE_URL", value)
+    with pytest.raises(ValueError) as error:
+        create_app()
+    assert "DATABASE_URL" in str(error.value)
+    assert "dummy-password" not in str(error.value)
+    assert value not in str(error.value)
+
+
 @pytest.fixture
 def client(tmp_path):
     database = os.getenv("TEST_DATABASE_URL")

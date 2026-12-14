@@ -74,12 +74,14 @@ Render usypia aplikację po 15 minutach bez ruchu. Pierwsze wejście może trwa�
 1. Załóż konto na https://dashboard.render.com/, np. przez GitHub, i udostępnij Render repozytorium `CampiPL/ZAI`.
 2. Po opublikowaniu zmian z `render.yaml` wybierz **New → Blueprint**, to repozytorium i branch `main`.
 3. Root Directory pozostaw pusty: zawartość lokalnego `projekt/` jest głównym katalogiem repozytorium. Blueprint to `render.yaml`.
-4. Wpisz sekrety: `DATABASE_URL` z Neon oraz własne `ADMIN_PASSWORD` (minimum 12 znaków). Login: `admin`. Zachowaj hasło w menedżerze haseł.
+4. Wpisz sekrety: `DATABASE_URL` z Neon oraz własne `ADMIN_PASSWORD` (minimum 12 znaków). W polu **Value** wpisuj samą wartość: adres zaczynający się od `postgresql://`, bez otaczających cudzysłowów i bez prefiksu `DATABASE_URL=`. To samo dotyczy hasła — cudzysłowy z pliku `.env` nie są częścią hasła. Login: `admin`. Zachowaj hasło w menedżerze haseł.
 5. Sprawdź, że usługa ma plan **Free**, nie ma dysku ani dodatkowej bazy Render. Uruchom wdrożenie. Jeśli panel wymaga płatnego planu, nie zatwierdzaj go — konfigurację można również przepisać do **New → Web Service → Docker → Free**: repo/branch jak wyżej, Dockerfile `./Dockerfile`, healthcheck `/api/health`, zmienne z `render.yaml`.
 6. Render nada adres `https://NAZWA.onrender.com` i certyfikat HTTPS. Domeny, VPS ani Caddy nie trzeba kupować. Sprawdź `/api/health`.
 7. Kolejne zmiany wdrażaj przez **Manual Deploy → Deploy latest commit**; automatyczne wdrażanie jest wyłączone w konfiguracji.
 
 Zmiana zmiennej `ADMIN_PASSWORD` po utworzeniu konta nie resetuje hasła istniejącego w bazie. Użyj formularza zmiany hasła w aplikacji. Zmiana `DATABASE_URL` na pustą/inną bazę oznacza inny zestaw danych; nie jest migracją istniejącego SQLite. Lokalne dane demonstracyjne odtwórz generatorem.
+
+Jeżeli wcześniejsza wersja zakończyła start błędem `PermissionError` dotyczącym ścieżki zaczynającej się od cudzysłowu i `postgresql:`, popraw `DATABASE_URL` w **Environment → Edit** i wybierz **Save and deploy**. Build nie wymaga wtedy zmiany. Jeżeli log ujawnił hasło bazy, zresetuj hasło roli w Neon i wstaw nowy adres połączenia zarówno w Render, jak i w lokalnej konfiguracji.
 
 ### C. Dane i testy
 
