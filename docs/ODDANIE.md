@@ -10,7 +10,7 @@ Terminy według materiałów: E1 7.11.2026, E2 21.11.2026, oba do 23:59. Na dzie
 - [x] Działające konto testowe: `admin`; hasło z `ADMIN_PASSWORD` w lokalnym `.env`, sprawdzone testami E1 13.12.2026. Hasła nie umieszczamy w publicznej dokumentacji.
 - [x] E1 na publicznym adresie: 23/23 testy, orientacyjnie 10/10 pkt; 3 serie po 72 pomiary z generatora.
 - [ ] Formularz E1 wysłany w Leia — brak potwierdzenia.
-- [ ] Zielony status CI — ostatni sprawdzony run był zablokowany przez rozliczenia konta GitHub.
+- [ ] Zielony status CI — run `49333869808` zaliczył testy SQLite, PostgreSQL, E1 i przeglądarki, ale końcowe sprzątanie cache `uv` zakończyło się timeoutem. Poprawiono start i zatrzymywanie serwera; zielony status wymaga potwierdzenia po kolejnym uruchomieniu.
 - [ ] Wynik E2 z `--lighthouse` na publicznej domenie: …
 - [x] Czas wybudzenia hostingu: Render Free usypia usługę po 15 minutach bez ruchu; pierwsze wejście może potrwać około minuty.
 

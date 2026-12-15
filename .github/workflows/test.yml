@@ -42,15 +42,24 @@ jobs:
         working-directory: frontend
       - name: Start i dane demonstracyjne
         run: |
-          uv run python scripts/serve.py > /tmp/splot.log 2>&1 &
+          # A background uv run keeps its cache lock until the server exits.
+          .venv/bin/python scripts/serve.py > "$RUNNER_TEMP/splot.log" 2>&1 &
+          echo "$!" > "$RUNNER_TEMP/splot.pid"
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/api/health; then break; fi
             sleep 1
           done
+          curl -fsS http://127.0.0.1:8000/api/health
           uv run python scripts/seed.py
       - run: uv run python scripts/contract.py --stage E1
       - run: npm run test:e2e
         working-directory: frontend
+      - name: Zatrzymanie serwera testowego
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/splot.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/splot.pid")" 2>/dev/null || true
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -58,3 +67,4 @@ jobs:
           path: |
             artifacts/
             frontend/test-results/
+            ${{ runner.temp }}/splot.log

@@ -1,5 +1,11 @@
 # Wyniki weryfikacji
 
+## Poprawka CI — 15.12.2026
+
+[Run 49333869808](https://github.com/CampiPL/ZAI/actions/runs/49333869808) zaliczył testy SQLite, PostgreSQL, build, dane demonstracyjne, E1 i Playwright. Błąd wystąpił wyłącznie w końcowym kroku `Post Run astral-sh/setup-uv@v6`: serwer pozostawiony przez `uv run` w tle utrzymywał blokadę cache, przez co `uv cache prune --ci` osiągało timeout.
+
+Workflow uruchamia teraz serwer bezpośrednio przez `.venv/bin/python`, zatrzymuje go w kroku `if: always()` i zachowuje jego log w artefaktach. Lokalna reprodukcja na odizolowanym cache potwierdziła timeout (kod 2) przy poprzednim sposobie startu oraz poprawne sprzątanie (kod 0) przy bezpośrednim interpreterze. Zielony status całego CI wymaga potwierdzenia po uruchomieniu poprawionego workflow na GitHubie.
+
 ## Publiczne wdrożenie E1 — 13.12.2026
 
 - Adres bazowy aplikacji i API: https://splot-zai.onrender.com (endpointy `/api`).
